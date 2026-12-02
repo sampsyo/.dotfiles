@@ -1082,7 +1082,7 @@ callee
 callees
 concretize
 associativity
-Decompilation
+decompilation
 intraprocedural
 reorderings
 denormalization
