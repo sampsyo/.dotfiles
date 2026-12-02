@@ -221,3 +221,13 @@ zstyle -e ':completion:*:*:ssh:*:my-accounts' users-hosts \
 
 # Autocomplete z like cd.
 compdef __zoxide_z=cd
+
+# Workaround for: https://github.com/ghostty-org/ghostty/discussions/10288
+if [[ $TERM_PROGRAM == ghostty ]]; then
+  _ghostty_clear_scrollback() {
+    zle .clear-screen
+    zle -R
+    builtin printf '\e[3J'
+  }
+  zle -N clear-screen _ghostty_clear_scrollback
+fi
